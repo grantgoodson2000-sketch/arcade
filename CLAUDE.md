@@ -14,6 +14,10 @@ A playground for making simple games. The user is new to game-making: keep thing
 - Every page keeps the PWA `<head>` tags from the template (manifest, apple-touch-icon, `pwa.js`).
 - When adding a game, also add its folder to `PRECACHE` in `sw.js` and bump `CACHE` (e.g. `arcade-v2`).
 
+## Publishing
+- Live site: https://grantgoodson2000-sketch.github.io/arcade/ (GitHub Pages from `main`, repo `grantgoodson2000-sketch/arcade`, public).
+- To publish changes: commit and `git push`; Pages updates in about a minute.
+
 ## Running
 - Preview with the `arcade` server in `.claude/launch.json` (serves this folder on http://localhost:8000).
 - Check new games in the browser pane yourself (play a few seconds, check the console for errors) before handing them over.

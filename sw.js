@@ -2,7 +2,7 @@
 // Strategy: "network first" — always try to fetch the newest file, save a copy,
 // and only use the saved copy when offline. So your edits show up straight away.
 
-const CACHE = "arcade-v1";
+const CACHE = "arcade-v3";
 
 // Files saved on first visit. Add each new game's folder here
 // (games you've opened once are saved automatically anyway).
@@ -15,6 +15,8 @@ const PRECACHE = [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "games/star-catcher/",
+  "games/market-rush/",
+  "games/market-rush/game.js",
 ];
 
 self.addEventListener("install", e => {

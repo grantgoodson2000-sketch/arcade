@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- App mode (PWA): lets this be added to an iPhone home screen and work offline -->
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<meta name="theme-color" content="#0b0c16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arcade">
+<script src="../../pwa.js"></script>
+<title>New Game</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; display: grid; place-items: center; }
+  canvas { background: #1b1d2a; max-width: 100vw; max-height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="game" width="480" height="640"></canvas>
+<script>
+// ---- Setup ----
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const W = canvas.width, H = canvas.height;
+
+// Which keys are held right now
+const keys = {};
+addEventListener("keydown", e => { keys[e.key] = true; if (e.key === " ") e.preventDefault(); });
+addEventListener("keyup",   e => { keys[e.key] = false; });
+
+// ---- Game state ----
+let state = "title";   // "title" | "playing" | "over"
+let score = 0;
+const player = { x: W / 2, y: H / 2, r: 14, speed: 260 };
+
+function reset() {
+  score = 0;
+  player.x = W / 2; player.y = H / 2;
+}
+
+// ---- Update: move things (dt = seconds since last frame) ----
+function update(dt) {
+  if (state !== "playing") {
+    if (keys[" "] || keys["Enter"]) { reset(); state = "playing"; keys[" "] = keys["Enter"] = false; }
+    return;
+  }
+  if (keys["ArrowLeft"])  player.x -= player.speed * dt;
+  if (keys["ArrowRight"]) player.x += player.speed * dt;
+  if (keys["ArrowUp"])    player.y -= player.speed * dt;
+  if (keys["ArrowDown"])  player.y += player.speed * dt;
+  player.x = Math.max(player.r, Math.min(W - player.r, player.x));
+  player.y = Math.max(player.r, Math.min(H - player.r, player.y));
+}
+
+// ---- Draw: paint the screen ----
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#6cf";
+  ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = "#fff"; ctx.font = "20px sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("Score: " + score, 12, 28);
+
+  if (state !== "playing") {
+    ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+    ctx.font = "bold 36px sans-serif";
+    ctx.fillText(state === "title" ? "NEW GAME" : "GAME OVER", W / 2, H / 2 - 20);
+    ctx.font = "18px sans-serif";
+    ctx.fillText("Press Space to start", W / 2, H / 2 + 20);
+  }
+}
+
+// ---- Main loop ----
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
